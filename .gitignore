@@ -1,0 +1,16 @@
+# Manga Fitter Extension - Git Ignore
+
+# Refactoring plan folder (temporary documentation)
+refactoring-plan/
+
+# Backup files
+*.backup
+*.backup-*
+
+# Editor files
+.DS_Store
+.vscode/
+.idea/
+
+# Node modules (if ever added)
+node_modules/
