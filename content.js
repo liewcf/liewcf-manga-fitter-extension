@@ -309,8 +309,74 @@ function appendNextImage(container, src) {
   newImg.src = src;
   newImg.className = 'dual-view-next-img';
   container.appendChild(newImg);
-  console.log('Manga Fitter: Success. Dual image added.');
+
+  // Remove the site's overlay click handlers that interfere with our navigation
+  const prevOverlay = document.getElementById('prev');
+  const nextOverlay = document.getElementById('next');
+  if (prevOverlay) prevOverlay.remove();
+  if (nextOverlay) nextOverlay.remove();
+
+  // Add our own click handler to the container
+  // Use capture phase to intercept before site handlers
+  container.addEventListener('click', handleContainerClick, true);
+
+  console.log('Manga Fitter: Success. Dual image added with click navigation.');
   updateDebugStatus('Dual View Active');
+}
+
+// Handle clicks on the container
+function handleContainerClick(e) {
+  e.preventDefault();
+  e.stopPropagation();
+  e.stopImmediatePropagation();
+
+  const container = e.currentTarget;
+  const clickX = e.clientX;
+  const containerRect = container.getBoundingClientRect();
+  const containerMidpoint = containerRect.left + containerRect.width / 2;
+
+  // Right-to-left reading: 
+  // - Click on RIGHT half (clickX < midpoint) = go BACK (previous pair)
+  // - Click on LEFT half (clickX > midpoint) = go FORWARD (next pair)
+  const offset = clickX < containerMidpoint ? -2 : 2;
+
+  console.log(`Manga Fitter: Click at ${clickX}, midpoint ${containerMidpoint}, offset ${offset}`);
+  navigateByOffset(offset);
+}
+
+// Navigate by offset (e.g., +2 for next pair, -2 for previous pair)
+function navigateByOffset(offset) {
+  const hashMatch = window.location.hash.match(/p=(\d+)/);
+  if (hashMatch) {
+    const currentP = parseInt(hashMatch[1], 10);
+    const targetP = Math.max(1, currentP + offset); // Don't go below page 1
+    console.log(`Manga Fitter: Click navigation p=${currentP} -> p=${targetP}`);
+    window.location.hash = '#p=' + targetP;
+  } else {
+    // Fallback: try to find and click the appropriate button
+    if (offset > 0) {
+      const nextBtn = getNextBtn();
+      if (nextBtn) nextBtn.click();
+    } else {
+      // Find previous button
+      const prevBtn = findPrevBtn();
+      if (prevBtn) prevBtn.click();
+    }
+  }
+}
+
+// Helper to find previous button
+function findPrevBtn() {
+  const selectors = ['a#prev', 'a.prev', '[data-action="prev"]'];
+  for (const sel of selectors) {
+    const el = document.querySelector(sel);
+    if (el && el.offsetParent !== null) return el;
+  }
+  const keywords = ['上一页', '上页', 'Previous', 'Prev'];
+  return Array.from(document.querySelectorAll('a, button')).find(el => {
+    const text = el.textContent.trim();
+    return el.offsetParent !== null && keywords.some(kw => text.includes(kw));
+  });
 }
 
 function validateImage(url) {
@@ -530,7 +596,24 @@ async function tryDualView() {
         const nextBtn = getNextBtn();
         if (nextBtn) hijackNavigation(nextBtn);
       } else {
-        updateDebugStatus('Next Image 404', true);
+        // Image 404 - likely end of chapter
+        console.log('Manga Fitter: Next image not found, checking for next chapter...');
+        updateDebugStatus('End of chapter, loading next...', false);
+
+        // Try to find and click the "Next Chapter" button
+        const nextChapterBtn = document.querySelector('[data-action="chapter.next"]') ||
+          document.querySelector('a[href*="chapter"]') ||
+          Array.from(document.querySelectorAll('a')).find(a =>
+            a.textContent.includes('下一章') ||
+            a.textContent.includes('Next Chapter')
+          );
+
+        if (nextChapterBtn) {
+          console.log('Manga Fitter: Found next chapter button, navigating...');
+          setTimeout(() => nextChapterBtn.click(), 500);
+        } else {
+          updateDebugStatus('Next Image 404 (Last chapter?)', true);
+        }
       }
     } else {
       updateDebugStatus('No Strategy Worked', true);

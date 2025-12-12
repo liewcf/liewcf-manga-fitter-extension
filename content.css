@@ -11,6 +11,8 @@
   background-color: black !important;
   overflow: hidden !important;
   /* Prevent scrollbars */
+  cursor: pointer !important;
+  /* Clickable for navigation */
 }
 
 /* Individual images */
