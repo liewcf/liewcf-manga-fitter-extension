@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Manhuagui Manga Fitter",
+  "version": "1.0",
+  "description": "Fits manga pages on m.manhuagui.com to the screen height.",
+  "content_scripts": [
+    {
+      "matches": ["*://m.manhuagui.com/*"],
+      "css": ["content.css"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

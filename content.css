@@ -1,0 +1,20 @@
+#manga.manga-box img {
+  max-height: 100vh !important;
+  width: auto !important;
+  max-width: 100vw !important;
+  object-fit: contain !important;
+  display: block !important;
+  margin: 0 auto !important;
+}
+
+#manga.manga-box {
+  width: 100vw !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  background-color: black !important;
+}
+
+body {
+  background-color: black !important;
+}
