@@ -5,10 +5,26 @@
   "description": "Fits manga pages on m.manhuagui.com to the screen height.",
   "content_scripts": [
     {
-      "matches": ["*://m.manhuagui.com/*"],
-      "css": ["content.css"],
-      "js": ["content.js"],
+      "matches": [
+        "*://m.manhuagui.com/*"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "js": [
+        "content.js"
+      ],
       "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "inject.js"
+      ],
+      "matches": [
+        "*://m.manhuagui.com/*"
+      ]
     }
   ]
 }

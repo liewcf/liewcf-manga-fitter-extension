@@ -1,20 +1,31 @@
-#manga.manga-box img {
-  max-height: 100vh !important;
-  width: auto !important;
-  max-width: 100vw !important;
-  object-fit: contain !important;
-  display: block !important;
-  margin: 0 auto !important;
-}
-
-#manga.manga-box {
+/* Container for the images */
+#manga,
+.manga-box {
   width: 100vw !important;
+  height: 100vh !important;
   display: flex !important;
+  /* Right-to-Left reading order: First image (current) on Right, Second (next) on Left */
+  flex-direction: row-reverse !important;
   justify-content: center !important;
   align-items: center !important;
   background-color: black !important;
+  overflow: hidden !important;
+  /* Prevent scrollbars */
+}
+
+/* Individual images */
+#manga img,
+.manga-box img {
+  max-height: 100vh !important;
+  width: auto !important;
+  /* Max 50% width so two fit side-by-side */
+  max-width: 50vw !important;
+  object-fit: contain !important;
+  display: block !important;
+  margin: 0 !important;
 }
 
 body {
   background-color: black !important;
+  overflow: hidden !important;
 }
