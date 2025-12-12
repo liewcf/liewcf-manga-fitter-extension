@@ -347,22 +347,18 @@ function handleContainerClick(e) {
 // Navigate by offset (e.g., +2 for next pair, -2 for previous pair)
 function navigateByOffset(offset) {
   const hashMatch = window.location.hash.match(/p=(\d+)/);
+  let currentP;
+
   if (hashMatch) {
-    const currentP = parseInt(hashMatch[1], 10);
-    const targetP = Math.max(1, currentP + offset); // Don't go below page 1
-    console.log(`Manga Fitter: Click navigation p=${currentP} -> p=${targetP}`);
-    window.location.hash = '#p=' + targetP;
+    currentP = parseInt(hashMatch[1], 10);
   } else {
-    // Fallback: try to find and click the appropriate button
-    if (offset > 0) {
-      const nextBtn = getNextBtn();
-      if (nextBtn) nextBtn.click();
-    } else {
-      // Find previous button
-      const prevBtn = findPrevBtn();
-      if (prevBtn) prevBtn.click();
-    }
+    // No hash means we're on page 1 (first page of chapter)
+    currentP = 1;
   }
+
+  const targetP = Math.max(1, currentP + offset); // Don't go below page 1
+  console.log(`Manga Fitter: Navigation p=${currentP} -> p=${targetP}`);
+  window.location.hash = '#p=' + targetP;
 }
 
 // Helper to find previous button
