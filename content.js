@@ -1,3 +1,49 @@
+// ============================================
+// === CONFIGURATION & CONSTANTS ===
+// ============================================
+
+const CONFIG = {
+  // Timeouts
+  VALIDATION_TIMEOUT: 5000,        // Image validation timeout (ms)
+  NAVIGATION_DELAY: 500,            // Delay before auto-navigation (ms)
+  OBSERVER_DEBOUNCE: 200,           // MutationObserver debounce (ms)
+  OBSERVER_HASH_DELAY: 500,         // Hash change delay (ms)
+
+  // Button Selectors
+  NEXT_BUTTON_SELECTORS: [
+    'a#next',
+    'a.next',
+    '#btnNext',
+    '.btn-next',
+    'div.next',
+    'a[href*="next"]'
+  ],
+
+  PREV_BUTTON_SELECTORS: [
+    'a#prev',
+    'a.prev',
+    '[data-action="prev"]'
+  ],
+
+  NEXT_CHAPTER_SELECTORS: [
+    '[data-action="chapter.next"]',
+    'a[href*="chapter"]'
+  ],
+
+  // Container Selectors
+  CONTAINER_SELECTORS: ['#manga', '.manga-box'],
+  IMAGE_SELECTOR: 'img:not(.dual-view-next-img)',
+
+  // Keywords
+  NEXT_KEYWORDS: ['下一页', '下页', '下一章', 'Next Page', 'Next'],
+  PREV_KEYWORDS: ['上一页', '上页', 'Previous', 'Prev'],
+  NEXT_CHAPTER_KEYWORDS: ['下一章', 'Next Chapter']
+};
+
+// ============================================
+// === STATE MANAGEMENT ===
+// ============================================
+
 // Helper: robustly find the "Next" button within a given scope (document or element)
 function findNextBtn(scope = document) {
   // 1. Try finding by CSS selectors
